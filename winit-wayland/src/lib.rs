@@ -83,6 +83,13 @@ pub trait EventLoopBuilderExtWayland {
     /// By default, the window is only allowed to be created on the main
     /// thread, to make platform compatibility easier.
     fn with_any_thread(&mut self, any_thread: bool) -> &mut Self;
+
+    /// Whether winit binds the data device manager for clipboard and drag-and-drop.
+    ///
+    /// Defaults to `true`. An application with its own `wl_data_device` turns this off, as
+    /// the compositor keeps one answer per client to a drag and winit's device would reject
+    /// every drag offered to it.
+    fn with_data_transfer(&mut self, data_transfer: bool) -> &mut Self;
 }
 
 /// Additional methods on [`Window`] that are specific to Wayland.

@@ -155,6 +155,7 @@ impl WinitState {
         globals: &GlobalList,
         queue_handle: &QueueHandle<Self>,
         loop_handle: LoopHandle<'static, WinitState>,
+        data_transfer: bool,
     ) -> Result<Self, OsError> {
         let registry_state = RegistryState::new(globals);
         let compositor_state =
@@ -189,6 +190,7 @@ impl WinitState {
             };
 
         let data_device_manager_state = match DataDeviceManagerState::bind(globals, queue_handle) {
+            Ok(_) if !data_transfer => None,
             Ok(state) => Some(state),
             Err(e) => {
                 tracing::warn!(

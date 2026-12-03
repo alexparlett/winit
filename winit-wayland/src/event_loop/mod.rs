@@ -88,6 +88,11 @@ pub struct EventLoop {
 
 impl EventLoop {
     pub fn new() -> Result<EventLoop, EventLoopError> {
+        Self::new_with_data_transfer(true)
+    }
+
+    /// As [`EventLoop::new`], without clipboard and drag-and-drop when `data_transfer` is false.
+    pub fn new_with_data_transfer(data_transfer: bool) -> Result<EventLoop, EventLoopError> {
         static EVENT_LOOP_CREATED: AtomicBool = AtomicBool::new(false);
         if EVENT_LOOP_CREATED.swap(true, Ordering::Relaxed) {
             // For better cross-platformness.
@@ -103,7 +108,8 @@ impl EventLoop {
         let event_loop =
             calloop::EventLoop::<WinitState>::try_new().map_err(|err| os_error!(err))?;
 
-        let mut winit_state = WinitState::new(&globals, &queue_handle, event_loop.handle())?;
+        let mut winit_state =
+            WinitState::new(&globals, &queue_handle, event_loop.handle(), data_transfer)?;
 
         // NOTE: do a roundtrip after binding the globals to prevent potential
         // races with the server.
