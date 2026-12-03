@@ -383,6 +383,12 @@ impl winit_wayland::EventLoopBuilderExtWayland for EventLoopBuilder {
         self.platform_specific.any_thread = any_thread;
         self
     }
+
+    #[inline]
+    fn with_data_transfer(&mut self, data_transfer: bool) -> &mut Self {
+        self.platform_specific.no_data_transfer = !data_transfer;
+        self
+    }
 }
 
 #[cfg(web_platform)]
